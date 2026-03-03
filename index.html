@@ -16,6 +16,14 @@
         .bizocto-gradient {
             background: linear-gradient(135deg, #8f5cf4, #bd3e96);
         }
+        /* 庆祝动画的样式 */
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fade-in 0.5s ease-out;
+        }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-900">
@@ -50,24 +58,15 @@
                 </div>
             </div>
 
-            <div class="bizocto-gradient p-8 rounded-[40px] text-center shadow-xl flex flex-col justify-center items-center text-white relative overflow-hidden min-h-[350px]">
-    <div class="absolute -top-4 -right-4 opacity-10 text-9xl">🐙</div>
-    <div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full mb-4 flex items-center justify-center text-3xl shadow-inner border border-white/30 text-white">🐙</div>
-    
-    <h3 class="font-bold text-sm opacity-90 uppercase tracking-[0.2em]">My Points</h3>
-    <p id="user-points" class="text-6xl font-black my-3 drop-shadow-md">888</p>
-    
-    <div class="bg-yellow-400 text-yellow-900 text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-tighter mb-6 shadow-sm">
-        Puchong Elite Member
-    </div>
-
-    <button id="checkin-btn" onclick="handleCheckIn()" class="w-full bg-white text-[#8f5cf4] py-3 rounded-2xl font-bold shadow-lg hover:scale-105 transition-all flex items-center justify-center space-x-2">
-        <span>📅</span>
-        <span>Daily Sign-in (+10)</span>
-    </button>
-    
-    <p id="checkin-msg" class="text-xs mt-3 opacity-0 transition-opacity font-medium">See you tomorrow! 😉</p>
-</div>
+            <div class="bizocto-gradient p-8 rounded-[40px] text-center shadow-xl flex flex-col justify-center items-center text-white relative overflow-hidden min-h-[300px]">
+                <div class="absolute -top-4 -right-4 opacity-10 text-9xl">🐙</div>
+                <div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full mb-4 flex items-center justify-center text-3xl shadow-inner border border-white/30 text-white">🐙</div>
+                <h3 class="font-bold text-sm opacity-90 uppercase tracking-[0.2em]">My Points</h3>
+                <p id="user-points" class="text-6xl font-black my-3 drop-shadow-md">888</p>
+                <div class="bg-yellow-400 text-yellow-900 text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-tighter mb-6 shadow-sm">Puchong Elite Member</div>
+                <button class="bg-white/10 hover:bg-white/20 py-3 px-6 rounded-2xl font-bold text-sm transition-all border border-white/20 w-full backdrop-blur-sm">Go to Rewards Store</button>
+            </div>
+        </div>
 
         <div class="mb-12">
             <div class="flex justify-between items-end mb-10">
@@ -78,35 +77,35 @@
                 <a href="#" class="text-[#8f5cf4] font-bold hover:underline flex items-center">View More <span class="ml-1">→</span></a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                <div class="bg-white rounded-[32px] overflow-hidden shadow-sm border border-gray-100 group hover:shadow-2xl transition-all duration-500">
-                    <div class="h-64 bg-gray-200 relative overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-[32px] overflow-hidden shadow-sm border border-gray-100 group hover:shadow-2xl transition-all duration-500 flex flex-col">
+                    <div class="aspect-[4/3] bg-gray-200 relative overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
                         <div class="absolute top-4 left-4 bg-white/95 backdrop-blur px-4 py-1.5 rounded-full text-[10px] font-black text-[#bd3e96] uppercase tracking-[0.2em]">🔥 5 Days Left</div>
                     </div>
-                    <div class="p-8">
+                    <div class="p-8 flex-grow">
                         <h3 class="font-bold text-xl mb-6 text-gray-800 leading-snug">Win RM50 Voucher from <br>Puchong Signature Cafe</h3>
                         <button onclick="toggleModal('Puchong Signature Cafe')" class="w-full bizocto-gradient text-white py-4 rounded-2xl font-bold hover:shadow-lg transition-all">Join Lucky Draw</button>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-[32px] overflow-hidden shadow-sm border border-gray-100 group hover:shadow-2xl transition-all duration-500">
-                    <div class="h-64 bg-gray-200 relative overflow-hidden">
+                <div class="bg-white rounded-[32px] overflow-hidden shadow-sm border border-gray-100 group hover:shadow-2xl transition-all duration-500 flex flex-col">
+                    <div class="aspect-[4/3] bg-gray-200 relative overflow-hidden">
                         <img src="ioi-bubble-tea.png" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
                         <div class="absolute top-4 left-4 bg-white/95 backdrop-blur px-4 py-1.5 rounded-full text-[10px] font-black text-[#bd3e96] uppercase tracking-[0.2em]">NEW</div>
                     </div>
-                    <div class="p-8">
+                    <div class="p-8 flex-grow">
                         <h3 class="font-bold text-xl mb-6 text-gray-800 leading-snug">Buy 1 Free 1 Promo at <br>IOI Mall Bubble Tea</h3>
                         <button onclick="toggleModal('IOI Mall Bubble Tea')" class="w-full bizocto-gradient text-white py-4 rounded-2xl font-bold hover:shadow-lg transition-all">Join Lucky Draw</button>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-[32px] overflow-hidden shadow-sm border border-gray-100 group hover:shadow-2xl transition-all duration-500">
-                    <div class="h-64 bg-gray-200 relative overflow-hidden">
+                <div class="bg-white rounded-[32px] overflow-hidden shadow-sm border border-gray-100 group hover:shadow-2xl transition-all duration-500 flex flex-col">
+                    <div class="aspect-[4/3] bg-gray-200 relative overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=800" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
                         <div class="absolute top-4 left-4 bg-white/95 backdrop-blur px-4 py-1.5 rounded-full text-[10px] font-black text-blue-600 uppercase tracking-[0.2em]">HOT</div>
                     </div>
-                    <div class="p-8">
+                    <div class="p-8 flex-grow">
                         <h3 class="font-bold text-xl mb-6 text-gray-800 leading-snug">Free Wagyu Set from <br>Bandar Puteri Hotpot</h3>
                         <button onclick="toggleModal('Bandar Puteri Hotpot')" class="w-full bizocto-gradient text-white py-4 rounded-2xl font-bold hover:shadow-lg transition-all">Join Lucky Draw</button>
                     </div>
@@ -141,7 +140,18 @@
     </div>
 
     <script>
-        let currentPoints = 888; 
+        // 核心：把之前的积分逻辑整理在一起
+        let currentPoints = parseInt(localStorage.getItem('bizocto_points')) || 888;
+        document.getElementById('user-points').innerText = currentPoints;
+
+        window.onload = function() {
+            // 检查 Quiz 答题状态
+            const quizDone = localStorage.getItem('quiz_completed_today');
+            if (quizDone === 'true') {
+                // 如果答过题，把所有 Quiz 按钮禁用（或者这里可以加别的逻辑）
+                // 目前 Quiz 逻辑较简单，暂不完全禁用，但积分不重复增加
+            }
+        };
 
         function toggleModal(merchantName) {
             const modal = document.getElementById('quizModal');
@@ -154,93 +164,32 @@
         function handleAnswer(isCorrect) {
             if (isCorrect) {
                 toggleModal();
-                const reward = document.getElementById('rewardAnimation');
-                reward.classList.remove('hidden');
                 
-                currentPoints += 50;
-                document.getElementById('user-points').innerText = currentPoints;
-
-                setTimeout(() => {
-                    reward.classList.add('hidden');
-                }, 2500);
+                // 检查是否今天已经答对过，防止刷分
+                const today = new Date().toDateString();
+                if (localStorage.getItem('quiz_completed_today') !== today) {
+                    currentPoints += 50;
+                    document.getElementById('user-points').innerText = currentPoints;
+                    localStorage.setItem('bizocto_points', currentPoints); // 存进抽屉
+                    localStorage.setItem('quiz_completed_today', today); // 存日期
+                    showCelebration("+50 Quiz!");
+                } else {
+                    alert("You've already claimed your Quiz points today! Come back tomorrow! 🐙");
+                }
             } else {
                 alert("Almost there! Watch again 🐙");
             }
         }
-        // 处理每日签到
-function handleCheckIn() {
-    const btn = document.getElementById('checkin-btn');
-    const msg = document.getElementById('checkin-msg');
-    
-    // 1. 增加 10 分
-    currentPoints += 10;
-    document.getElementById('user-points').innerText = currentPoints;
 
-    // 2. 按钮变灰，变成“已签到”状态
-    btn.disabled = true; 
-    btn.innerHTML = "<span>✅</span> <span>Signed In Today</span>";
-    btn.classList.remove('bg-white', 'text-[#8f5cf4]', 'hover:scale-105');
-    btn.classList.add('bg-white/20', 'text-white/60', 'cursor-not-allowed');
-
-    // 3. 显示温馨提示
-    msg.classList.remove('opacity-0');
-    
-    // 4. 弹出小惊喜动画
-    showCelebration("+10 Check-in!");
-}
-
-// 抽取出来的通用庆祝动画函数
-function showCelebration(text) {
-    const reward = document.getElementById('rewardAnimation');
-    reward.querySelector('.text-7xl').innerText = text; // 动态改文字
-    reward.classList.remove('hidden');
-    
-    setTimeout(() => {
-        reward.classList.add('hidden');
-    }, 2000);
-}
-// 页面一加载，先检查今天签到过没
-window.onload = function() {
-    const lastCheckIn = localStorage.getItem('lastCheckInDate');
-    const today = new Date().toDateString(); // 获取今天的日期字符串，例如 "Sun Feb 08 2026"
-
-    if (lastCheckIn === today) {
-        // 如果存的日期是今天，直接把按钮弄灰
-        const btn = document.getElementById('checkin-btn');
-        const msg = document.getElementById('checkin-msg');
-        
-        btn.disabled = true; 
-        btn.innerHTML = "<span>✅</span> <span>Signed In Today</span>";
-        btn.classList.remove('bg-white', 'text-[#8f5cf4]', 'hover:scale-105');
-        btn.classList.add('bg-white/20', 'text-white/60', 'cursor-not-allowed');
-        msg.classList.remove('opacity-0');
-        msg.innerText = "You've already claimed today's points! 🐙";
-    }
-};
-
-// 处理每日签到
-function handleCheckIn() {
-    const btn = document.getElementById('checkin-btn');
-    const msg = document.getElementById('checkin-msg');
-    const today = new Date().toDateString();
-    
-    // 1. 增加 10 分
-    currentPoints += 10;
-    document.getElementById('user-points').innerText = currentPoints;
-
-    // 2. 【核心】把今天的日期存进浏览器的“小抽屉”
-    localStorage.setItem('lastCheckInDate', today);
-
-    // 3. 按钮变灰逻辑
-    btn.disabled = true; 
-    btn.innerHTML = "<span>✅</span> <span>Signed In Today</span>";
-    btn.classList.remove('bg-white', 'text-[#8f5cf4]', 'hover:scale-105');
-    btn.classList.add('bg-white/20', 'text-white/60', 'cursor-not-allowed');
-
-    msg.classList.remove('opacity-0');
-    
-    showCelebration("+10 Check-in!");
-}
+        function showCelebration(text) {
+            const reward = document.getElementById('rewardAnimation');
+            reward.querySelector('.text-7xl').innerText = text;
+            reward.classList.remove('hidden');
+            
+            setTimeout(() => {
+                reward.classList.add('hidden');
+            }, 2000);
+        }
     </script>
 </body>
 </html>
